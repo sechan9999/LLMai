@@ -176,9 +176,10 @@ class WebSocketAgent:
                             telemetry.record_tokens(
                                 direction="in", count=tokens_in, model=self.model,
                             )
-                            out_chars = len((msg.get("content") or ""))
                             telemetry.record_tokens(
-                                direction="out", count=out_chars // 4, model=self.model,
+                                direction="out",
+                                count=telemetry.estimate_tokens([msg]),
+                                model=self.model,
                             )
                             llm_s.set_attribute(
                                 "llm.tool_calls.requested",
@@ -327,7 +328,6 @@ class WebSocketAgent:
                 error = oc.error
             else:
                 oc.permission = "deny" if mode == "deny" else "ask_deny"
-                oc.error = True
                 result = f"Permission denied for {fn_name}"
                 error = True
 

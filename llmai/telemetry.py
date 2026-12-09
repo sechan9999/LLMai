@@ -261,7 +261,8 @@ def tool_span(*, name: str, args: dict) -> Iterator[tuple[Any, "ToolOutcome"]]:
     Yields ``(span, outcome)``. The caller updates ``outcome`` with:
       outcome.permission  "allow" | "ask_allow" | "ask_deny" | "deny"
       outcome.perm_latency_ms  seconds the user took to decide (0 if no prompt)
-      outcome.error       True if execution failed or permission denied
+      outcome.error       True if execution failed. A denial is not an error;
+                          it is recorded in outcome.permission
       outcome.result_chars  size of the result string
     """
     start = time.monotonic()
