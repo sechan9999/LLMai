@@ -15,7 +15,7 @@ llmai agent ──OTLP/HTTP:4318──► Bindplane (OTel collector) ──► D
 | `agent.turn` | One per user input | `agent.mode` (cli / ws-native / ws-xml), `agent.provider`, `agent.model`, `agent.input.chars`, `agent.iterations.actual`, `agent.outcome` |
 | `agent.iteration` | One per loop iteration | `iteration.number`, `tokens.estimate.before` |
 | `llm.chat` | One per LLM call | `llm.model`, `llm.provider`, `llm.messages.count`, `llm.streamed`, `llm.latency_ms`, `llm.tool_calls.requested` |
-| `tool.invocation` | One per tool call | `tool.name`, `tool.args.preview` (redacted and truncated), `tool.permission.outcome` (allow / ask_allow / ask_deny / deny), `tool.permission.latency_ms`, `tool.exec.latency_ms`, `tool.result.chars`, `error` |
+| `tool.invocation` | One per tool call | `tool.name`, `tool.args.preview` (redacted and truncated), `tool.permission.outcome` (allow / ask_allow / ask_deny / deny), `tool.permission.latency_ms`, `tool.exec.latency_ms`, `tool.result.chars`, `error` (execution failures only; denials show in `tool.permission.outcome`) |
 
 Metrics (alongside spans):
 

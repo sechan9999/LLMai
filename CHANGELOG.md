@@ -6,7 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-_Nothing yet._
+### Fixed
+- **Output token counts now use the same estimator as input counts.**
+  Both agent loops recorded output tokens as `chars // 4` while input
+  used `estimate_tokens` (tiktoken when installed), so the two
+  directions on `llmai.llm.tokens` weren't comparable. Output now goes
+  through `estimate_tokens([msg])`, which also counts tool-call names
+  and arguments.
+- **A denied permission no longer sets the tool span's `error` flag.**
+  Denials were counted as errors, so the tool error rate mixed failed
+  tools with user refusals. `error` now means execution failed; denials
+  stay visible in `tool.permission.outcome`. The WebSocket UI still
+  shows a denial as an error result.
 
 ---
 
